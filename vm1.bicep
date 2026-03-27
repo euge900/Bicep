@@ -1,16 +1,19 @@
-var vmname = 'vm1'
-var location = 'eastus'
+param location string = resourceGroup().location
+param username string = 'user1'
+param hostname string = 'vm1'
+param osdiskname string = 'diskname'
+param computername string = 'computername'
 
 resource windowsVM 'Microsoft.Compute/virtualMachines@2020-12-01' = {
-  name: vmname
+  name: hostname
   location: location
   properties: {
     hardwareProfile: {
       vmSize: 'Standard_A2_v2'
     }
     osProfile: {
-      computerName: 'computerName'
-      adminUsername: 'adminUsername'
+      computerName: computername
+      adminUsername: username
       adminPassword: 'adminPassword'
     }
     storageProfile: {
@@ -21,7 +24,7 @@ resource windowsVM 'Microsoft.Compute/virtualMachines@2020-12-01' = {
         version: 'latest'
       }
       osDisk: {
-        name: 'name'
+        name: osdiskname
         caching: 'ReadWrite'
         createOption: 'FromImage'
       }
