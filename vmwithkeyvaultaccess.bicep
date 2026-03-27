@@ -61,7 +61,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2021-05-01' = {
     }
 }
 
-// VM
+// VM here
 resource vm 'Microsoft.Compute/virtualMachines@2021-07-01' = {
     name: vmName
     location: location
